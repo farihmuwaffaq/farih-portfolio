@@ -15,7 +15,7 @@ const labs=[['AdventureWorks Sales Report','Power BI · sample/training data','R
     <ProjectGrid projects={projects} filters={true} featuredSlug="lifepack-delivery-margin-analysis" />
   </div></section>
   <section class="section" id="dashboard-lab"><div class="container">
-    <div class="section-heading"><div><p class="eyebrow"><span class="idx">02</span> Dashboard Lab</p><h2>Focused interface studies.</h2></div><p>Independent exercises using sample or training data. Gallery items, not client results or standalone case studies.</p></div>
+    <div class="section-heading"><div><p class="eyebrow"><span class="idx">02</span> Focused interface studies</p><h2>Focused interface studies.</h2></div><p>Independent exercises using sample or training data. Gallery items, not client results or standalone case studies.</p></div>
     <div class="study-grid">{labs.map((lab,i)=><article class="study-card"><Lightbox id={`lab-${i}`} src={lab[3]} alt={lab[0]} caption={lab[0]} /><div class="study-body"><p class="eyebrow">{lab[1]}</p><h3>{lab[0]}</h3><p>{lab[2]}</p></div></article>)}</div>
   </div></section>
   <DashboardHub />

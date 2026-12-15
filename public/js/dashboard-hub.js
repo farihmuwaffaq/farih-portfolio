@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   var root = document.querySelector('[data-dashboard-hub]');
+  var doc = document;
   if (!root) return;
   var catalog = [];
   try { catalog = JSON.parse(document.querySelector('[data-dh-catalog]').getAttribute('data-dh-catalog')); } catch (e) { catalog = []; }
@@ -210,9 +211,9 @@
     tip.style.left = Math.max(4, x) + 'px';
     tip.style.top = Math.max(4, y) + 'px';
   }
-  root.addEventListener('mousemove', showTip);
-  root.addEventListener('mouseleave', function () { if (tip) tip.hidden = true; });
-  root.addEventListener('scroll', function () { if (tip) tip.hidden = true; }, true);
+  doc.addEventListener('mousemove', showTip);
+  doc.addEventListener('mouseleave', function () { if (tip) tip.hidden = true; });
+  doc.addEventListener('scroll', function () { if (tip) tip.hidden = true; }, true);
 
   /* ---------- Generic table component (sort / search / paginate / CSV) ---------- */
   var tableSeq = 0;
@@ -274,7 +275,7 @@
     container._dhCfg = entry;
     window.__DH_lastTables[id] = entry;
   }
-  root.addEventListener('click', function (e) {
+  doc.addEventListener('click', function (e) {
     var csvBtn = e.target.closest('[data-tbl-csv]');
     if (csvBtn) {
       var host = csvBtn.closest('[data-table-host]');
@@ -314,14 +315,14 @@
       if (host4 && host4._dhCfg && host4._dhCfg.cfg.onRow) host4._dhCfg.cfg.onRow(tr.getAttribute('data-row'));
     }
   });
-  root.addEventListener('keydown', function (e) {
+  doc.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var th = e.target.closest && e.target.closest('th[data-sort]');
     if (th) { e.preventDefault(); th.click(); return; }
     var tr = e.target.closest && e.target.closest('tr[data-row].dh-clickable');
     if (tr) { e.preventDefault(); tr.click(); }
   });
-  root.addEventListener('input', function (e) {
+  doc.addEventListener('input', function (e) {
     var inp = e.target.closest('[data-tbl-search]');
     if (!inp) return;
     var host = inp.closest('[data-table-host]');
