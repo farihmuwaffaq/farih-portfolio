@@ -41,10 +41,15 @@ keyContributions:
   - Compared model families using exploratory analysis and a reproducible evaluation workflow.
   - Applied stratified cross-validation and grid search, then evaluated the Random Forest with AUC and KS.
 relatedAssets:
-  - { label: Random Forest model results, type: image, href: /images/projects/loan-default/model-results.webp, available: true }
+  - { label: Random Forest model results (original internship notebook), type: image, href: /images/projects/loan-default/model-results.webp, available: true }
   - { label: Model training and evaluation workflow, type: image, href: /images/projects/loan-default/model-evaluation.webp, available: true }
-  - { label: Repository (reproducible pipeline), type: repository, href: https://github.com/farihmuwaffaq/ID-X-Partners-Data-Scientist-Project-Based-Internship, available: true }
+  - { label: Repository (reproducible synthetic pipeline), type: repository, href: https://github.com/farihmuwaffaq/ID-X-Partners-Data-Scientist-Project-Based-Internship, available: true }
 ---
+
+> **Two evidence layers.** The AUC 0.857 / KS 0.5675 figures above are the original
+> internship project results on the provided project dataset (not redistributable).
+> The public repository ships a separate reproducible **synthetic** demonstration
+> (ROC-AUC 0.714, KS 0.309) and preserves the original notebook untouched.
 ## Snapshot
 
 This project-based internship used a provided historical dataset to explore loan repayment risk across more than 70 borrower and loan attributes.
