@@ -1,14 +1,15 @@
-/* FM/ Dashboard Hub controller: navigation, filters, state, deep-linking. */
+/* FM/ Dashboard Hub controller: modal workspace, lazy data, filters, state, deep-linking. */
 (function () {
   'use strict';
   var DH = window.__DH;
   var VIEWS = window.__DH_VIEWS;
   if (!DH || !VIEWS) return;
   var root = DH.root;
-  var V = window.__DH_VIEWS; // same as VIEWS
-  var $ = DH.$, $$ = DH.$$, esc = DH.esc, fmt = DH.fmt;
+  var V = VIEWS;
+  var $ = DH.$, $$ = DH.$$, esc = DH.esc;
+  var dialog = $('[data-dh-workspace]');
   var body = $('[data-dh-body]');
-  var workspace = $('[data-dh-workspace]');
+  var defsBox = $('[data-dh-defs]');
   var selector = $('[data-dh-selector]');
   var catnav = $('[data-dh-catnav]');
   var srcLine = $('[data-dh-source]');
@@ -16,16 +17,18 @@
   var titleEl = $('[data-dh-title]');
   var catEl = $('[data-dh-cat]');
   var descEl = $('[data-dh-desc]');
+  var expandBtn = $('[data-dh-expand]');
 
-  /* ------------ state & deep link (query params on same URL, no route change) ------------ */
-  var DEFAULT_FILTERS = {};
-  var state = { id: null, view: null, filters: {}, extra: {}, loaded: {} };
+  var state = { id: null, view: null, filters: {}, extra: {}, loaded: {}, dashboardState: {} };
   var dataCache = {};
+  var baseTitle = document.title;
+  var savedScroll = 0;
+  var opener = null;
 
   function readHash() {
     var out = {};
     if (!location.hash || location.hash.indexOf('#dh-') !== 0) return out;
-    var q = location.hash.slice(4); // after '#dh-'
+    var q = location.hash.slice(4);
     q.split('&').forEach(function (kv) {
       var i = kv.indexOf('=');
       if (i > 0) out[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1));
@@ -39,43 +42,69 @@
     Object.keys(state.extra).forEach(function (k) {
       parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(state.extra[k]));
     });
-    var h = parts.length ? '#dh-' + parts.join('&') : '#dashboard-lab';
+    var h = parts.length ? '#dh-' + parts.join('&') : '#dashboard-hub';
     try {
-      if (replace) history.replaceState(history.state, '', location.pathname + location.search + h);
+      if (replace || location.hash === h) history.replaceState(history.state, '', location.pathname + location.search + h);
       else history.pushState({ dh: true }, '', location.pathname + location.search + h);
     } catch (e) { location.hash = h; }
   }
-  window.addEventListener('popstate', function () { initFromHash(true); });
+  function lockScroll() {
+    if (!dialog.open) savedScroll = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add('dh-modal-open');
+  }
+  function unlockScroll() {
+    document.documentElement.classList.remove('dh-modal-open');
+  }
+  function restoreScroll() {
+    unlockScroll();
+    var y = savedScroll;
+    requestAnimationFrame(function () { window.scrollTo(0, y); });
+  }
+  function openDialog() {
+    if (!dialog.open) {
+      lockScroll();
+      dialog.showModal();
+    }
+    var inner = dialog.querySelector('.dh-dialog-inner');
+    if (inner) inner.scrollTop = 0;
+  }
+  function closeDialog(fromPop) {
+    if (dialog.open) dialog.close();
+    state.id = null; state.view = null; state.filters = {};
+    restoreScroll();
+    document.title = baseTitle;
+    if (!fromPop) {
+      try { history.replaceState(history.state, '', location.pathname + location.search + '#dashboard-hub'); } catch (e) {}
+    }
+    if (opener && document.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) { opener.focus(); } }
+    opener = null;
+    window.__DH_OPENER = null;
+  }
 
   function initFromHash(fromPop) {
     var h = readHash();
-    if (!h.d || !DH.byId[h.d]) { showSelector(); return; }
+    if (!h.d || !DH.byId[h.d]) { if (dialog.open) closeDialog(fromPop); return; }
     state.extra = {};
     Object.keys(h).forEach(function (k) {
       if (k !== 'd' && k !== 'v') state.extra[k] = h[k];
     });
-    openDashboard(h.d, h.v || null, fromPop);
+    openDashboard(h.d, h.v || null, fromPop, true);
   }
+  window.addEventListener('popstate', function () {
+    var h = readHash();
+    if (h.d && DH.byId[h.d]) { initFromHash(true); }
+    else if (dialog.open) { closeDialog(true); }
+  });
+  window.__DH.openFromHash = function () { initFromHash(false); };
 
-  function showSelector() {
-    state.id = null; state.view = null;
-    workspace.hidden = true;
-    selector.hidden = false;
-    writeHashSilent();
-    document.title = baseTitle;
-  }
-  function writeHashSilent() {
-    try { history.replaceState(history.state, '', location.pathname + location.search + '#dashboard-lab'); } catch (e) {}
-  }
-  var baseTitle = document.title;
-
-  function openDashboard(id, view, fromPop) {
+  function openDashboard(id, view, fromPop, keepScroll) {
     var def = DH.byId[id];
-    if (!def) { showSelector(); return; }
+    if (!def) return;
+    var switching = state.id && state.id !== id;
     state.id = id;
     state.filters = {};
     state.view = view || null;
-    // decode extra state
+    if (window.__DH_OPENER && !opener) opener = window.__DH_OPENER;
     state.dashboardState = {};
     if (state.extra.role) state.dashboardState.role = state.extra.role;
     if (state.extra.metric) state.dashboardState.metric = state.extra.metric;
@@ -86,24 +115,30 @@
       try { state.dashboardState = JSON.parse(state.extra.s); } catch (e) {}
     }
     if (!fromPop) writeHash(false);
-    document.title = baseTitle;
-    selector.hidden = true;
-    workspace.hidden = false;
+    document.title = def.title + ' · Dashboard Hub · Farih Muwaffaq';
+    if (!dialog.open) openDialog();
     catEl.textContent = def.category;
     titleEl.textContent = def.title;
     descEl.textContent = def.blurb;
     linksBox.innerHTML =
       '<a class="dh-primary" href="' + esc(def.source) + '" target="_blank" rel="noopener noreferrer">View technical implementation ↗</a>' +
-      '<a href="' + esc(def.caseStudy) + '">View business case</a>' +
-      '<a href="' + esc(def.source) + '" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>';
-    srcLine.innerHTML = '<b>Source</b> ' + esc(def.source.replace('https://github.com/', '')) + ' · <b>dataset</b> ' + esc(def.dataset) +
-      ' · <b>synthetic</b> · <b>export</b> ' + esc(def.dataKey) + ' · ' + esc(def.stack.join(' · '));
+      '<a href="' + esc(def.caseStudy) + '">View business case</a>';
+    srcLine.innerHTML = '<b>Synthetic demo</b> · <b>source</b> ' + esc(def.source.replace('https://github.com/', '')) + ' · <b>dataset</b> ' + esc(def.dataset) +
+      ' · <b>export</b> ' + esc(def.dataKey) + ' · ' + esc(def.stack.join(' · '));
+    renderDefinitions(def);
     buildCatNav(id);
+    expandBtn.setAttribute('aria-pressed', dialog.classList.contains('dh-full') ? 'true' : 'false');
+    if (switching) { try { dialog.querySelector('.dh-dialog-inner').scrollTop = 0; } catch (e) {} }
     ensureData(id, function () { render(view); });
-    if (!fromPop) {
-      var ws = workspace.getBoundingClientRect();
-      window.scrollTo({ top: workspace.offsetTop - 90, behavior: 'smooth' });
-    }
+    if (!fromPop && !keepScroll) { try { dialog.querySelector('.dh-dialog-inner').scrollTop = 0; } catch (e) {} }
+  }
+
+  function renderDefinitions(def) {
+    if (!defsBox) return;
+    if (!def.definitions || !def.definitions.length) { defsBox.innerHTML = ''; return; }
+    defsBox.innerHTML = '<div class="dh-defs-panel"><h4>Metric definitions</h4><dl class="dh-defs-list">' +
+      def.definitions.map(function (d) { return '<div><dt>' + esc(d.label) + '</dt><dd>' + esc(d.text) + '</dd></div>'; }).join('') +
+      '</dl></div>';
   }
 
   function buildCatNav(activeId) {
@@ -112,8 +147,8 @@
     catnav.innerHTML = cats.map(function (c) {
       var inCat = DH.catalog.filter(function (d) { return d.category === c; });
       var act = inCat.some(function (d) { return d.id === activeId; });
-      return '<button type="button" role="tab" aria-selected="' + (act ? 'true' : 'false') + '" data-dh-switch="' + esc(inCat[0].id) + '" title="' + esc(inCat.map(function (d) { return d.title; }).join(' · ')) + '">' + esc(c) + '</button>';
-    }).join('') + '<button type="button" role="tab" aria-selected="false" data-dh-back="1">← All dashboards</button>';
+      return '<button type="button" aria-selected="' + (act ? 'true' : 'false') + '" data-dh-switch="' + esc(inCat[0].id) + '" title="' + esc(inCat.map(function (d) { return d.title; }).join(' · ')) + '">' + esc(c) + '</button>';
+    }).join('');
   }
 
   function ensureData(id, cb) {
@@ -124,13 +159,12 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) { dataCache[id] = j; cb(); })
       .catch(function (e) {
-        body.innerHTML = '<div class="dh-error">Could not load the synthetic dataset (' + esc(def.dataKey) + '). ' + esc(e.message) + '</div>';
+        body.innerHTML = '<div class="dh-error">Could not load the synthetic dataset (' + esc(def.dataKey) + '). ' + esc(e.message) + ' <button class="dh-btn" type="button" data-dh-retry>Retry</button></div>';
       });
   }
 
   /* ------------ filters UI per dashboard ------------ */
   function multiSelect(label, key, options) {
-    var id = 'flt-' + key;
     return '<details class="dh-multi"><summary data-multi-label="' + esc(key) + '">' + esc(label) + ': all</summary>' +
       '<div class="dh-multi-panel">' + options.map(function (o) {
         return '<label><input type="checkbox" data-dh-filter="' + esc(key) + '" value="' + esc(o) + '"> ' + esc(o) + '</label>';
@@ -180,7 +214,7 @@
       html += field('SKU search', 'sku', '<input type="search" data-dh-filter="sku" value="' + esc(f.sku || '') + '" placeholder="SKU code contains…" aria-label="SKU search">');
       html += '<div class="dh-toolbar-actions"><button class="dh-btn" type="button" data-dh-action="pb-domain">Domain: ' + esc((window.__DH_DOMAINS.filter(function (d) { return d.id === (state.dashboardState.domain || 'whs'); })[0] || {}).label) + '</button></div>';
     } else if (def.view === 'credit') {
-      html += '<span class="dh-note" style="grid-column:1/-1;margin:0">This dashboard has no dataset filters — use the threshold and cost inputs inside the view. All 1,600 test predictions are shown.</span>';
+      html += '<span class="dh-note" style="grid-column:1/-1;margin:0">No dataset filters — use the threshold and cost inputs in the view. All 1,600 test predictions are shown.</span>';
     }
     html += '<div class="dh-toolbar-actions"><button class="dh-btn" type="button" data-dh-action="reset">Reset filters</button></div>';
     html += '</div>';
@@ -189,7 +223,7 @@
 
   function readFilters() {
     var f = {};
-    $$('[data-dh-filter]').forEach(function (el) {
+    $$('[data-dh-filter]', body).forEach(function (el) {
       var k = el.getAttribute('data-dh-filter');
       if (el.type === 'checkbox') {
         var cur = f[k] || []; if (el.checked) cur.push(el.value); if (cur.length) f[k] = cur;
@@ -229,7 +263,7 @@
       prefix = filterBar(def, data);
     }
     var content = def.view === 'maleo' ? V['maleo:' + state.view](ctx) : V[def.view + ':main'](ctx);
-    var openLabels = $$('details.dh-multi[open] summary').map(function (s) { return s.getAttribute('data-multi-label'); });
+    var openLabels = $$('details.dh-multi[open] summary', body).map(function (s) { return s.getAttribute('data-multi-label'); });
     body.innerHTML = prefix + (content || '<div class="dh-empty">View not available.</div>');
     openLabels.forEach(function (lbl) {
       var s = body.querySelector('details.dh-multi summary[data-multi-label="' + lbl + '"]');
@@ -272,10 +306,21 @@
   /* ------------ event delegation ------------ */
   root.addEventListener('click', function (e) {
     var t;
-    if ((t = e.target.closest('[data-dh-open]'))) { openDashboard(t.getAttribute('data-dh-open'), null, false); return; }
-    if ((t = e.target.closest('[data-dh-back]'))) { state.id = null; state.view = null; workspace.hidden = true; selector.hidden = false; document.title = baseTitle; try { history.pushState({ dh: true }, '', location.pathname + location.search + '#dashboard-lab'); } catch (err) {} return; }
-    if ((t = e.target.closest('[data-dh-switch]'))) { openDashboard(t.getAttribute('data-dh-switch'), null, false); return; }
-    if ((t = e.target.closest('[data-dh-view]'))) { state.view = t.getAttribute('data-dh-view'); render(); return; }
+    if ((t = e.target.closest('[data-dh-open]'))) { opener = window.__DH_OPENER || t; return; } // inline loader handles open + script load
+    if ((t = e.target.closest('[data-dh-back]')) || (t = e.target.closest('[data-dh-close]'))) {
+      closeDialog(false);
+      try { history.replaceState(history.state, '', location.pathname + location.search + '#dashboard-hub'); } catch (err) {}
+      return;
+    }
+    if ((t = e.target.closest('[data-dh-expand]'))) {
+      var full = dialog.classList.toggle('dh-full');
+      t.setAttribute('aria-pressed', full ? 'true' : 'false');
+      t.textContent = full ? 'Restore' : 'Expand';
+      return;
+    }
+    if ((t = e.target.closest('[data-dh-retry]'))) { ensureData(state.id, function () { render(); }); return; }
+    if ((t = e.target.closest('[data-dh-switch]'))) { openDashboard(t.getAttribute('data-dh-switch'), null, false, true); return; }
+    if ((t = e.target.closest('[data-dh-view]'))) { state.view = t.getAttribute('data-dh-view'); writeHash(true); render(); return; }
     if ((t = e.target.closest('[data-dh-action="reset"]'))) { state.filters = {}; render(); return; }
     if ((t = e.target.closest('[data-dh-action="nexus-role"]'))) { setState({ role: t.getAttribute('data-value') }); return; }
     if ((t = e.target.closest('[data-dh-action="nexus-metric"]'))) { setState({ metric: t.getAttribute('data-value') }); return; }
@@ -287,11 +332,23 @@
     }
     if ((t = e.target.closest('[data-dh-action="credit-reset"]'))) { setState({ threshold: 0.5, costFn: 5, costFp: 1 }); return; }
   });
+  dialog.addEventListener('close', function () {
+    // Escape or native close: restore page state if still flagged open
+    if (state.id) {
+      state.id = null; state.view = null; state.filters = {};
+      restoreScroll();
+      document.title = baseTitle;
+      try { history.replaceState(history.state, '', location.pathname + location.search + '#dashboard-hub'); } catch (e) {}
+      if (opener && document.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
+      opener = null;
+      window.__DH_OPENER = null;
+    }
+  });
   root.addEventListener('input', function (e) {
     var el = e.target;
     if (el.closest && el.closest('[data-dh-filters]')) {
       if (el.hasAttribute('data-dh-filter')) {
-        if (el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'date') return; // handled on change
+        if (el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'date') return;
         clearTimeout(state._ft);
         state._ft = setTimeout(function () { state.filters = readFilters(); render(); }, 250);
       }
