@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run audit:links
+      - run: |
+          npm run test:hero-boot
+          npm run test:identity-intro
+          npm run test:operating-toolchain
+          npm run test:selected-credentials
+          npm run test:v1-launch
+          npm run test:query-interface
+          npm run test:analyst-credibility
+          npm run test:deck-library
+          npm run test:gajahpangan-decks
+          npm run test:maleo-evidence
+          npm run test:logo-orbit
+          npm run test:case-nav
