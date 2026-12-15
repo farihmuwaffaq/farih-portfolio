@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+﻿import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 
 const [schema, layout, base, css, js, files] = await Promise.all([
@@ -11,7 +11,7 @@ const [schema, layout, base, css, js, files] = await Promise.all([
 ]);
 
 const workFiles = files.filter((file) => file.endsWith('.md'));
-assert.equal(workFiles.length, 9, 'credibility contract expects nine case studies');
+assert.equal(workFiles.length, 10, 'credibility contract expects ten case studies');
 
 assert.match(schema, /evidenceStatus:\s*z\.enum/, 'schema must constrain evidence status vocabulary');
 assert.match(schema, /evidenceNote:\s*z\.string/, 'schema must require evidence note');
@@ -53,3 +53,4 @@ assert.match(js, /curiosity\s*=\s*TRUE/i, 'curiosity easter egg missing');
 assert.match(js, /SELECT coffee FROM analyst/i, 'coffee easter egg missing');
 
 console.log('Analyst credibility contract passed.');
+

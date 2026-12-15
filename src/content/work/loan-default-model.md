@@ -1,4 +1,4 @@
----
+﻿---
 title: Loan Default Prediction
 slug: loan-default-model
 summary: Developed and evaluated a Random Forest model for loan-default prediction, achieving an AUC of 0.857 and KS statistic of 0.5675 on the project dataset.
@@ -41,10 +41,15 @@ keyContributions:
   - Compared model families using exploratory analysis and a reproducible evaluation workflow.
   - Applied stratified cross-validation and grid search, then evaluated the Random Forest with AUC and KS.
 relatedAssets:
-  - { label: Random Forest model results, type: image, href: /images/projects/loan-default/model-results.webp, available: true }
+  - { label: Random Forest model results (original internship notebook), type: image, href: /images/projects/loan-default/model-results.webp, available: true }
   - { label: Model training and evaluation workflow, type: image, href: /images/projects/loan-default/model-evaluation.webp, available: true }
-  - { label: Repository, type: repository, available: false, note: No verified public repository URL was supplied. }
+  - { label: Repository (reproducible synthetic pipeline), type: repository, href: https://github.com/farihmuwaffaq/credit-risk-loan-default-analysis, available: true }
 ---
+
+> **Two evidence layers.** The AUC 0.857 / KS 0.5675 figures above are the original
+> internship project results on the provided project dataset (not redistributable).
+> The public repository ships a separate reproducible **synthetic** demonstration
+> (ROC-AUC 0.714, KS 0.309) and preserves the original notebook untouched.
 ## Snapshot
 
 This project-based internship used a provided historical dataset to explore loan repayment risk across more than 70 borrower and loan attributes.
@@ -81,3 +86,4 @@ The project report recorded AUC 0.857 and KS 0.5675 on the project dataset.
 ## What I learned
 
 Model discrimination is only one layer of lending risk. Validation design, fairness, explainability, calibration, and operating governance determine whether a model is usable.
+
