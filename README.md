@@ -1,16 +1,16 @@
-# Farih Muwaffaq portfolio
+﻿# Farih Muwaffaq portfolio
 
 Static Astro + TypeScript portfolio for a Jakarta-based Data Analyst. Production: https://farihmuwaffaq.my.id. Source: https://github.com/farihmuwaffaq/farih-portfolio.
 
-`PRD_Portfolio_Farih_Muwaffaq_EN.md` preserves the original product brief and includes a dated implementation addendum. Current implementation contracts live in `PRODUCT.md` and `DESIGN.md`; claim and confidentiality rules live in `CONTENT_GUIDE.md`.
+Current implementation contracts live in `PRODUCT.md` and `DESIGN.md`; claim and confidentiality rules live in `CONTENT_GUIDE.md`.
 
 ## Architecture
 
-- `src/content/work/` - nine validated Markdown case studies spanning professional experience, technical assessments, project-based work, and sample/training data.
+- `src/content/work/` - ten validated Markdown case studies spanning professional experience, technical assessments, project-based work, and sample/training data.
 - `src/content.config.ts` - collection schema, evidence provenance, and structured related assets.
 - `src/layouts/` - global SEO shell, SQL query interface, generated case-study layout, and evidence presentation variants.
 - `src/components/` - reusable project grids, evidence surfaces, icons, accessible lightbox, and lazy-loaded approved deck preview.
-- `src/pages/` - Home, Work, nine generated Work Detail routes, About, Resume, Contact, and 404; 15 static pages total.
+- `src/pages/` - Home, Work, ten generated Work Detail routes, About, Resume, Contact, and 404; 16 static pages total.
 - `src/styles/global.css` - design tokens, component styling, and content-specific responsive behavior.
 - `public/js/animations.js` - identity intro, navigation, SQL transition and console, reveal, lightbox, filter, and interaction behavior.
 - `public/images/` - approved portrait, project evidence, interface studies, and generated visual assets.
@@ -18,8 +18,8 @@ Static Astro + TypeScript portfolio for a Jakarta-based Data Analyst. Production
 
 ## Current product surface
 
-- 15 generated pages: five primary routes, nine case-study detail pages, and a custom 404 page.
-- Nine validated case studies across professional experience, project-based internships, and technical assessments.
+- 16 generated pages: five primary routes, ten case-study detail pages, and a custom 404 page.
+- Ten validated case studies across professional experience, project-based internships, and technical assessments.
 - Four selected credentials served as local PDF evidence from the About page.
 - Session-scoped identity intro with explicit entry and a no-script bypass.
 - Homepage operating-layer boot sequence and operating-model toolchain interaction.
@@ -77,3 +77,4 @@ npm run audit:links
 - Never publish raw source assets, operational data, customer/SKU/account identifiers, credentials, private URLs, or unsupported impact claims.
 
 See `CONTENT_GUIDE.md` before changing project claims or evidence.
+

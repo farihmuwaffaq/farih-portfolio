@@ -43,7 +43,7 @@ keyContributions:
 relatedAssets:
   - { label: Random Forest model results, type: image, href: /images/projects/loan-default/model-results.webp, available: true }
   - { label: Model training and evaluation workflow, type: image, href: /images/projects/loan-default/model-evaluation.webp, available: true }
-  - { label: Repository, type: repository, available: false, note: No verified public repository URL was supplied. }
+  - { label: Repository (reproducible pipeline), type: repository, href: https://github.com/farihmuwaffaq/ID-X-Partners-Data-Scientist-Project-Based-Internship, available: true }
 ---
 ## Snapshot
 

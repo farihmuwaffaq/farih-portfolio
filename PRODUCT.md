@@ -1,14 +1,14 @@
-# Farih Muwaffaq Portfolio
+﻿# Farih Muwaffaq Portfolio
 
 ## Product definition
 
 Personal static portfolio that persuades recruiters and hiring managers in data analytics to connect with Farih Muwaffaq. It presents nine validated case studies with explicit evidence and provenance boundaries while protecting confidential client information, commercial metrics, credentials, and operational data. The site demonstrates analytical competence, trustworthy craft, and professional credibility without revealing sensitive business artifacts.
 
-Current production surface contains 15 generated pages: five primary routes, nine case-study detail pages, and one custom 404 page. Supporting evidence includes four selected credential PDFs, a downloadable resume, and sanitized repository links where public artifacts are available.
+Current production surface contains 16 generated pages: five primary routes, ten case-study detail pages, and one custom 404 page. Supporting evidence includes four selected credential PDFs, a downloadable resume, and sanitized repository links where public artifacts are available.
 
 ## Positioning
 
-Portfolio of a Jakarta-based data analyst building analytics systems, automated reporting, dashboards, and commercial insights across FMCG, healthcare, and marketing. The work is real, validated, and sanitized. No client secrets, no fabricated metrics, no speculative claims—only measurable value with disciplined boundaries.
+Portfolio of a Jakarta-based data analyst building analytics systems, automated reporting, dashboards, and commercial insights across FMCG, healthcare, and marketing. The work is real, validated, and sanitized. No client secrets, no fabricated metrics, no speculative claimsâ€”only measurable value with disciplined boundaries.
 
 ## Operating context
 
@@ -21,7 +21,7 @@ Portfolio of a Jakarta-based data analyst building analytics systems, automated 
 
 Primary CTA: send email directly or connect through LinkedIn/GitHub. Secondary CTAs: navigate to case studies for depth, download the verified CV PDF, and explore the capabilities overview. Production intentionally uses direct contact; adding a provider-backed form requires a separate product and implementation decision.
 
-- Click → Case Study: visitor moves to evidence pages
+- Click â†’ Case Study: visitor moves to evidence pages
 - Download Resume: visitor obtains verified PDF
 - Contact Form Submit: not part of current production behavior
 - Email Link Click: direct mailto action
@@ -29,7 +29,7 @@ Primary CTA: send email directly or connect through LinkedIn/GitHub. Secondary C
 
 ## Evidence on hand
 
-Nine Astro Content Collection case studies (validated Markdown): Analytics and Reporting Automation, NEXUS BI Platform, Shopee Pricing Tracker, Health-Tech Data Infrastructure, Delivery Margin Analysis, FMCG Operations Analytics, Loan Default Model, Retail Sales Datamart, and Carbon Methodology Assessment. Each includes a snapshot, evidence classification, assumptions/constraints, decision log, situation/problem, responsibility, approach, solution, outcome, learnings, and sanitized related assets where approved. Domain-heavy studies may include a metric dictionary.
+Ten Astro Content Collection case studies (validated Markdown): Analytics and Reporting Automation, NEXUS BI Platform, Shopee Pricing Tracker, Health-Tech Data Infrastructure, Delivery Margin Analysis, FMCG Operations Analytics, Loan Default Model, Retail Sales Datamart, and Carbon Methodology Assessment. Each includes a snapshot, evidence classification, assumptions/constraints, decision log, situation/problem, responsibility, approach, solution, outcome, learnings, and sanitized related assets where approved. Domain-heavy studies may include a metric dictionary.
 
 **Evidence rules (from CONTENT_GUIDE.md):**
 - `evidenceType` stays accurate: Professional Experience, Project-Based Internship, or Technical Assessment. Sample/training-data context belongs in provenance copy rather than a new evidence-type label.
@@ -84,3 +84,4 @@ Tone: analytical, calm, modern, credible, editorial, spacious, professional. Avo
 ## Next steps
 
 Refine existing surfaces under `DESIGN.md`, preserving product truth, evidence provenance, native affordances, and confidentiality constraints. Validate responsive behavior in a real browser before deployment; source-level CSS assertions alone are insufficient for fixed overlays and visual hierarchy.
+

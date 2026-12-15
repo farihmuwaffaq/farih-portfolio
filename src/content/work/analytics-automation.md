@@ -140,6 +140,7 @@ keyContributions:
 relatedAssets:
   - { label: Maleo pipeline architecture, type: image, href: /images/lab/maleo-pipeline-architecture.webp, available: true, note: Real architecture diagram with client performance data withheld }
   - { label: Editorial pipeline architecture, type: image, href: /images/lab/social-pipeline-maleo.svg, available: true, note: Reframed for web readability }
+  - { label: Public reference implementation (sanitized), type: repository, href: https://github.com/farihmuwaffaq/maleo-data-analytics, available: true }
 ---
 ## Snapshot
 
