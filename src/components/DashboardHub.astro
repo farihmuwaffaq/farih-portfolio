@@ -189,6 +189,10 @@ import { dashboards } from '../data/dashboards';
   .dh-multi summary::-webkit-details-marker { display: none; }
   .dh-multi summary::after { content: " ▾"; color: var(--muted); }
   .dh-multi[open] .dh-multi-panel { position: absolute; z-index: 15; top: calc(100% + .25rem); left: 0; min-width: 14rem; max-height: 15rem; overflow: auto; padding: .45rem; border: 1px solid var(--line-strong); border-radius: .6rem; background: var(--paper); box-shadow: 0 18px 40px rgba(24,38,31,.14); display: flex; flex-direction: column; gap: .2rem; }
+  .dh-multi.is-active { border-color: var(--signal); background: var(--signal-wash); }
+  .dh-multi.is-active summary { color: var(--signal-deep); font-weight: 650; }
+  .dh-multi.is-active summary::after { color: var(--signal); }
+  .dh-multi-panel label:has(input:checked) { background: var(--signal-wash); color: var(--signal-deep); font-weight: 600; }
   .dh-multi-panel label { display: flex; align-items: center; gap: .45rem; padding: .25rem .3rem; border-radius: .35rem; font-size: .78rem; cursor: pointer; }
   .dh-multi-panel label:hover { background: rgba(16,23,20,.05); }
   .dh-toolbar-actions { display: flex; gap: .5rem; align-items: center; }

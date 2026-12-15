@@ -165,9 +165,11 @@
 
   /* ------------ filters UI per dashboard ------------ */
   function multiSelect(label, key, options) {
-    return '<details class="dh-multi"><summary data-multi-label="' + esc(key) + '">' + esc(label) + ': all</summary>' +
+    var selected = state.filters[key] || [];
+    var summary = label + ': ' + (selected.length ? (selected.length <= 2 ? selected.join(', ') : selected.length + ' selected') : 'all');
+    return '<details class="dh-multi' + (selected.length ? ' is-active' : '') + '"><summary data-multi-label="' + esc(key) + '">' + esc(summary) + '</summary>' +
       '<div class="dh-multi-panel">' + options.map(function (o) {
-        return '<label><input type="checkbox" data-dh-filter="' + esc(key) + '" value="' + esc(o) + '"> ' + esc(o) + '</label>';
+        return '<label><input type="checkbox" data-dh-filter="' + esc(key) + '" value="' + esc(o) + '"' + (selected.indexOf(o) >= 0 ? ' checked' : '') + '> ' + esc(o) + '</label>';
       }).join('') + '</div></details>';
   }
   function filterBar(def, data) {
@@ -241,6 +243,7 @@
       var checks = $$('input[type="checkbox"]:checked', d);
       var base = s.getAttribute('data-multi-label');
       s.textContent = base + ': ' + (checks.length ? (checks.length <= 2 ? checks.map(function (c) { return c.value; }).join(', ') : checks.length + ' selected') : 'all');
+      d.classList.toggle('is-active', checks.length > 0);
     });
   }
 
