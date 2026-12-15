@@ -2,7 +2,7 @@ export type DashboardDef = {
   id: string; category: string; title: string; blurb: string;
   capabilities: string[]; stack: string[]; source: string; caseStudy: string; dataset: string;
   dataKey?: string; view: 'maleo' | 'nexus' | 'shopee' | 'powerbi' | 'credit';
-  accent: string; preview: string;
+  accent: string; icon: 'shopping-bag' | 'database' | 'tag' | 'package' | 'credit-card';
   definitions: { label: string; text: string }[];
 };
 
@@ -15,7 +15,7 @@ export const dashboards: DashboardDef[] = [
     source: 'https://github.com/farihmuwaffaq/maleo-data-analytics',
     caseStudy: '/work/analytics-automation',
     dataset: 'Synthetic · seed 42 · 666 content-day fact rows',
-    dataKey: 'maleo.json', view: 'maleo', accent: '#0d6b48', preview: '/images/projects/maleo-dashboard-blueband.png',
+    dataKey: 'maleo.json', view: 'maleo', accent: '#0d6b48', icon: 'shopping-bag',
     definitions: [
       { label: 'GMV', text: 'Sum of gross merchandise value across filtered fact rows.' },
       { label: 'CTR', text: 'product_clicks ÷ product_impressions, ratio of sums.' },
@@ -32,7 +32,7 @@ export const dashboards: DashboardDef[] = [
     source: 'https://github.com/farihmuwaffaq/nexus-bi-platform',
     caseStudy: '/work/nexus-bi-platform',
     dataset: 'Synthetic · 10 order rows · 4 demo roles',
-    dataKey: 'nexus.json', view: 'nexus', accent: '#0d6b48', preview: '/images/projects/nexus-bi-platform.png',
+    dataKey: 'nexus.json', view: 'nexus', accent: '#0d6b48', icon: 'database',
     definitions: [
       { label: 'Net revenue', text: 'Sum of net_revenue (gross minus discount) within the role scope.' },
       { label: 'Gross revenue', text: 'Sum of gross_revenue within the role scope.' },
@@ -48,7 +48,7 @@ export const dashboards: DashboardDef[] = [
     source: 'https://github.com/farihmuwaffaq/shopee-pricing-tracker',
     caseStudy: '/work/shopee-pricing-tracker',
     dataset: 'Synthetic · 24 SKUs × 5 channels × 60 days',
-    dataKey: 'shopee.json', view: 'shopee', accent: '#0d6b48', preview: '/images/projects/shopee-pricing-tracker.webp',
+    dataKey: 'shopee.json', view: 'shopee', accent: '#0d6b48', icon: 'tag',
     definitions: [
       { label: 'Price gap', text: 'Channel price minus Shopee price, relative to Shopee.' },
       { label: 'SRP deviation', text: 'Price vs suggested retail price, using the source tolerance.' },
@@ -63,7 +63,7 @@ export const dashboards: DashboardDef[] = [
     source: 'https://github.com/farihmuwaffaq/powerbi-stock-model',
     caseStudy: '/work/stock-health-data-model',
     dataset: 'Synthetic · 40 SKUs · snapshot master',
-    dataKey: 'powerbi.json', view: 'powerbi', accent: '#0d6b48', preview: '/images/projects/stock-health/stock-health-detail.png',
+    dataKey: 'powerbi.json', view: 'powerbi', accent: '#0d6b48', icon: 'package',
     definitions: [
       { label: 'WOI', text: 'Weeks of inventory = stock ÷ average weekly sales; null when velocity is zero.' },
       { label: 'Alert bands', text: 'OOS Risk < 4 weeks; Healthy 4–8; Watch Out 8–12; Critical > 12; No Sales Data for zero velocity.' },
@@ -78,7 +78,7 @@ export const dashboards: DashboardDef[] = [
     source: 'https://github.com/farihmuwaffaq/credit-risk-loan-default-analysis',
     caseStudy: '/work/loan-default-model',
     dataset: 'Synthetic · 1,600 test observations',
-    dataKey: 'credit.json', view: 'credit', accent: '#0d6b48', preview: '/images/projects/loan-default/model-evaluation.webp',
+    dataKey: 'credit.json', view: 'credit', accent: '#0d6b48', icon: 'credit-card',
     definitions: [
       { label: 'ROC AUC', text: 'Ranking performance of predicted default probability (0.5 = chance).' },
       { label: 'Threshold', text: 'Probability cutoff; loans at or above are predicted default.' },

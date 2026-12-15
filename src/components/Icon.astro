@@ -2,6 +2,7 @@
 interface Props {
   name:
     | 'arrow-right' | 'arrow-up-right' | 'download' | 'lock' | 'mail' | 'pause' | 'zoom-in' | 'x'
+    | 'shopping-bag' | 'database' | 'tag' | 'package' | 'credit-card'
     | 'logo-linkedin' | 'logo-github'
     | 'logo-python' | 'logo-postgresql' | 'logo-mysql' | 'logo-tableau' | 'logo-powerbi'
     | 'logo-looker' | 'logo-metabase' | 'logo-excel' | 'logo-googlesheets'
@@ -22,6 +23,11 @@ const strokePaths: Record<string, string> = {
   'pause': '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
   'zoom-in': '<circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/>',
   'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  'shopping-bag': '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+  'database': '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+  'tag': '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+  'package': '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+  'credit-card': '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
 };
 
 // Brand logos (fill-based, viewBox 24, currentColor fill — Simple Icons paths)
